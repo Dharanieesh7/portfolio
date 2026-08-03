@@ -9,6 +9,32 @@
   var $  = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  /* ── Intro sketch (preloader) ─────────────────────────── */
+  (function preloader() {
+    var pre = $('#preloader');
+    if (!pre) return;
+
+    function done() {
+      if (pre.classList.contains('is-done')) return;
+      pre.classList.add('is-done');
+      document.body.classList.remove('is-loading');
+      window.setTimeout(function () { if (pre.parentNode) pre.parentNode.removeChild(pre); }, 800);
+    }
+
+    // reduced motion → the CSS hides it; make sure it's gone and never blocks
+    if (reduced) { done(); return; }
+
+    document.body.classList.add('is-loading');
+    var timer = window.setTimeout(done, 2500);          // auto-reveal after the sketch
+    var hardStop = window.setTimeout(done, 6000);        // safety net if anything stalls
+    function skip() { clearTimeout(timer); clearTimeout(hardStop); done(); }
+
+    pre.addEventListener('click', skip);
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip();
+    }, { once: true });
+  })();
+
   /* ── Theme ────────────────────────────────────────────── */
   var root = document.documentElement;
   var stored = null;

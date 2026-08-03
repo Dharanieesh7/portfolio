@@ -112,6 +112,69 @@ em{font-style:italic}
 .section__head{max-width:60ch;margin-bottom:clamp(2.75rem,6vw,4.5rem)}
 .section__sub{margin-top:1.4rem;color:var(--ink-soft);max-width:52ch}
 
+/* ── Intro sketch (preloader) ─────────────────────────────── */
+body.is-loading{overflow:hidden}
+.pre{
+  position:fixed;inset:0;z-index:2000;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;
+  background:var(--paper);
+  transition:opacity .7s var(--ease),visibility .7s var(--ease);
+}
+.pre.is-done{opacity:0;visibility:hidden}
+.pre__art{width:min(80vw,440px);animation:preFloat 4s ease-in-out infinite}
+.pre__svg{width:100%;height:auto;overflow:visible;display:block}
+
+.pre__svg .pd,.pre__svg .pl{stroke-dasharray:1;stroke-dashoffset:1}
+.pre__her .pd{stroke:var(--clay);stroke-width:2.4}
+.pre__people .pd{stroke:var(--ink);stroke-width:2}
+.pre__links .pl{stroke:var(--clay);stroke-width:1.6;opacity:.5}
+.pre__dots circle{fill:var(--clay);opacity:0;transform-box:fill-box;transform-origin:center}
+
+@keyframes preDraw{to{stroke-dashoffset:0}}
+@keyframes preFade{to{opacity:1}}
+@keyframes preDot{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.35)}100%{opacity:.9;transform:scale(1)}}
+@keyframes preFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.pre__her .pd{animation:preDraw .55s var(--ease) forwards}
+.pre__her .pd:nth-child(2){animation-delay:.2s}
+.pre__links .pl{animation:preDraw .5s var(--ease) forwards}
+.pre__links .pl:nth-child(1){animation-delay:.5s}
+.pre__links .pl:nth-child(2){animation-delay:.6s}
+.pre__links .pl:nth-child(3){animation-delay:.7s}
+.pre__links .pl:nth-child(4){animation-delay:.8s}
+.pre__people .pd{animation:preDraw .5s var(--ease) forwards}
+.pre__people .pd:nth-child(1),.pre__people .pd:nth-child(2){animation-delay:.78s}
+.pre__people .pd:nth-child(3),.pre__people .pd:nth-child(4){animation-delay:.9s}
+.pre__people .pd:nth-child(5),.pre__people .pd:nth-child(6){animation-delay:1.02s}
+.pre__people .pd:nth-child(7),.pre__people .pd:nth-child(8){animation-delay:1.14s}
+.pre__dots circle{animation:preDot .45s var(--ease) forwards}
+.pre__dots circle:nth-child(1){animation-delay:1.28s}
+.pre__dots circle:nth-child(2){animation-delay:1.38s}
+.pre__dots circle:nth-child(3){animation-delay:1.48s}
+.pre__dots circle:nth-child(4){animation-delay:1.58s}
+
+.pre__tag{
+  font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,3vw,1.6rem);
+  color:var(--ink);letter-spacing:-.02em;margin-top:1.2rem;text-align:center;
+  max-width:min(92vw,44ch);text-wrap:balance;line-height:1.25;
+  opacity:0;animation:preFade .8s var(--ease) 1.3s forwards;
+}
+.pre__name{
+  font-size:.68rem;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);
+  opacity:0;animation:preFade .8s var(--ease) 1.6s forwards;
+}
+/* phones: wrap the line onto two balanced rows and keep the name off the edges */
+@media (max-width:560px){
+  .pre{padding-inline:1.25rem}
+  .pre__tag{max-width:20ch}
+  .pre__name{letter-spacing:.14em}
+}
+
+/* motion-off: never show the intro at all */
+@media (prefers-reduced-motion:reduce){
+  .pre{display:none}
+}
+
 /* ── Progress bar ─────────────────────────────────────────── */
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:1000;background:transparent}
 .progress span{display:block;height:100%;width:0;background:var(--clay);transition:width .1s linear}
